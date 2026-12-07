@@ -1,0 +1,5 @@
+set nowrap
+set softwrap
+set linenumbers
+set autoindent
+set tabsize 4
