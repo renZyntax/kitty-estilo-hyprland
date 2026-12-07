@@ -1,0 +1,25 @@
+# keymap.toml: atajos propios de yazi. Van antes que los de serie, así que les ganan.
+
+# \ muestra u oculta la vista previa (la lista de archivos ocupa todo el ancho)
+[[mgr.prepend_keymap]]
+on   = ["\\"]
+run  = "toggle_preview"
+desc = "Toggle preview panel (fullscreen file list)"
+
+# B abre el archivo en bat, a pantalla completa y con colores; q para volver
+[[mgr.prepend_keymap]]
+on   = ["B"]
+run  = 'shell "bat --style=full --color=always --paging=always -- \"$0\"" --interactive'
+desc = "Open in bat (fullscreen, syntax-highlighted)"
+
+# y p copia la ruta completa del archivo
+[[mgr.prepend_keymap]]
+on   = ["y", "p"]
+run  = "copy path"
+desc = "Copy file path to clipboard"
+
+# f filtra mientras escribes (plugin smart-filter); Esc limpia el filtro
+[[mgr.prepend_keymap]]
+on   = ["f"]
+run  = "plugin smart-filter"
+desc = "Smart filter"
