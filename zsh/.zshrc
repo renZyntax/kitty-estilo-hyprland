@@ -1,0 +1,130 @@
+# .zshrc: zsh con Oh My Zsh, Powerlevel10k, sugerencias, resaltado y alias cortos.
+# Lo tuyo (rutas de tus proyectos, alias privados, claves) va en ~/.zshrc.local,
+# que este archivo carga al final y que nunca se sube al repo.
+
+# Instant prompt de Powerlevel10k: el prompt aparece al toque mientras carga lo demás.
+# Tiene que quedar cerca del inicio; lo que pida datos por teclado va antes de este bloque.
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
+# Carpeta de Homebrew: /opt/homebrew en Apple Silicon y /usr/local en Intel.
+# .zprofile la define con `brew shellenv`; si no, se asume la de Apple Silicon.
+_brew_prefix="${HOMEBREW_PREFIX:-/opt/homebrew}"
+
+# --- Oh My Zsh ---
+
+# Solo el plugin git (alias como gst, gco, gl). El tema queda vacío porque
+# Powerlevel10k se carga más abajo desde Homebrew; así no se carga dos veces.
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME=""
+plugins=(git)
+source "$ZSH/oh-my-zsh.sh"
+
+# --- Alias cortos ---
+
+alias py='python3'
+alias c='clear'
+alias n='nvim'
+alias b='bat'
+alias t='tmux'
+alias z='zellij'
+alias e='exit'
+alias f='fastfetch'
+alias y='yazi'
+alias o='open'
+alias pipes='pipes.sh'
+# uz archivo.zip destino/: descomprime con la herramienta de macOS
+alias uz='ditto -x -k'
+
+# ls con íconos (eza). Los tres de abajo también pasan por eza:
+# lp, solo los .py; lt, solo los .txt; ld, solo las carpetas.
+alias ls='eza --icons=always'
+alias lp='ls -lha *.py'
+alias lt='ls -lha *.txt'
+alias ld='ls -lha -d */'
+
+# --- C y C++: compilar, correr y borrar el ejecutable ---
+
+# tc nombre: crea nombre.cpp y nombre.h
+tc() {
+  touch "$1.cpp" "$1.h"
+}
+
+# cpp archivo.cpp: compila con g++, lo corre y borra el ejecutable
+cpp() {
+  local exe="${1%.cpp}"
+  if g++ -o "$exe" "$1"; then
+    "${exe:a}"
+    rm "$exe"
+  fi
+}
+
+# x archivo.c: lo mismo, pero con gcc
+x() {
+  local exe="${1%.c}"
+  if gcc -o "$exe" "$1"; then
+    "${exe:a}"
+    rm "$exe"
+  fi
+}
+
+# run: compila juntos todos los .cpp de la carpeta (proyectos con clases), corre y borra
+run() {
+  if g++ *.cpp -o app_ejecutable; then
+    ./app_ejecutable
+    rm app_ejecutable
+  fi
+}
+
+# mvclass: ordena un proyecto de C++, con los .h en Encabezado/ y los .cpp en Origen/
+alias mvclass='mv *.h Encabezado/ && mv *.cpp Origen/'
+
+# --- Node con nvm, cargado a demanda ---
+
+# Cargar nvm en cada terminal nueva tarda unos 0,25 s. Aquí Node queda en el PATH desde
+# el inicio (la versión más nueva que instalaste con nvm), con las mismas variables que
+# pone nvm, y nvm se carga recién la primera vez que lo escribes.
+export NVM_DIR="$HOME/.nvm"
+_nvm_node_bins=("$NVM_DIR"/versions/node/v*/bin(Nn[-1]))
+if (( ${#_nvm_node_bins} )); then
+  export NVM_BIN="${_nvm_node_bins[1]}"
+  export NVM_INC="${NVM_BIN:h}/include/node"
+  # Como nvm: quita las rutas de Node que traiga la shell de afuera, pone la suya
+  # primero y solo toca MANPATH si ya viene con algo.
+  path=("$NVM_BIN" "${(@)path:#$NVM_DIR/versions/node/*/bin}")
+  if [[ -n $MANPATH ]]; then
+    manpath=("${NVM_BIN:h}/share/man" "${(@)manpath:#$NVM_DIR/versions/node/*/share/man}")
+    export MANPATH
+  fi
+fi
+unset _nvm_node_bins
+nvm() {
+  unset -f nvm
+  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+  [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+  nvm "$@"
+}
+
+# PATH sin carpetas repetidas: si una ya estaba, queda donde apareció primero.
+typeset -U path
+
+# --- Prompt y plugins ---
+
+# Powerlevel10k. Para cambiar su estilo: p10k configure (reescribe ~/.p10k.zsh).
+[[ -r "$_brew_prefix/share/powerlevel10k/powerlevel10k.zsh-theme" ]] &&
+  source "$_brew_prefix/share/powerlevel10k/powerlevel10k.zsh-theme"
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+# Sugerencias en gris sacadas del historial; la flecha → las acepta.
+[[ -r "$_brew_prefix/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]] &&
+  source "$_brew_prefix/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+
+# Lo tuyo, fuera del repo. Va antes del resaltado para que este también lo cubra.
+[[ -r ~/.zshrc.local ]] && source ~/.zshrc.local
+
+# Resaltado de sintaxis: tiene que ir al final, como pide su README.
+[[ -r "$_brew_prefix/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] &&
+  source "$_brew_prefix/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+
+unset _brew_prefix
