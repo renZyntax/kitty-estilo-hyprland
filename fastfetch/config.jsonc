@@ -20,7 +20,7 @@
   { "type": "wmtheme", "key": "🎭 WM Theme" },
   { "type": "icons", "key": " Icons" },
   {"type": "custom","format": "└────────────────────────────────────────────────────────────┘"},
-  
+
   {"type": "custom","format": "┌───────────────────── ⚙️ Hardware ⚙️ ─────────────────────────┐"},
   // { "type": "separator", "string": "────── ⚙️ Hardware ⚙️ ──────" },
   { "type": "cpu", "key": "🧠 CPU" },
@@ -29,7 +29,7 @@
   { "type": "battery", "key": "🔋 Battery" },
   { "type": "poweradapter", "key": "🔌 Adapter" },
   {"type": "custom","format": "└────────────────────────────────────────────────────────────┘"},
-  
+
   {"type": "custom","format": "┌───────────────────── 🐙 Terminal 🐙 ───────────────────────┐"},
   // { "type": "separator", "string": "────── 🖥️ Terminal 🖥️ ──────" },
   { "type": "terminal", "key": "🛸 Terminal" },
@@ -46,4 +46,4 @@
 "logo": {
   "source": "Arch"
 }
-} 
+}
