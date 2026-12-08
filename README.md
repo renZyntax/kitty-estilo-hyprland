@@ -84,12 +84,15 @@ Neovim usa el portapapeles de macOS: lo que copias con `y` lo pegas con Cmd+V en
 
 ### yazi
 
+Con `~`, yazi muestra todos sus atajos. El repo suma o cambia estos:
+
 | Tecla | Qué hace |
 | --- | --- |
 | `\` | Muestra u oculta la vista previa |
 | `B` | Abre el archivo con bat, a pantalla completa |
-| `y` y luego `p` | Copia la ruta del archivo |
 | `f` | Filtra la carpeta mientras escribes |
+
+Para copiar la ruta del archivo, yazi ya trae `c` y luego `c`.
 
 ### Alias de zsh
 
