@@ -174,16 +174,25 @@ La fecha del respaldo es la de tu instalación, y el instalador muestra cada res
 
 ## Créditos
 
-No seguí una sola configuración. De cada tutorial tomaba lo que más me gustaba y lo probaba en mi Mac, y cuando malograba algo, buscaba en qué fallaba. Así fui aprendiendo. Estas son las guías y los canales que más me sirvieron:
+Este repo usa o adapta el trabajo de:
 
-- [Josean Martinez](https://www.josean.com/posts/how-to-setup-alacritty-terminal). Su guía para dejar a punto la terminal de macOS me enseñó a instalar Powerlevel10k, la fuente Meslo Nerd Font y los plugins de sugerencias y resaltado de zsh. El `ls` con eza sale de [su configuración](https://github.com/josean-dev/dev-environment-files).
-- [HolaMundo](https://www.youtube.com/@HolaMundoDev), el canal de Nicolás Schürmann, de donde salió mucho de lo que implementé.
-- [FernuDev](https://github.com/FernuDev), cuyos videos me sirvieron de guía.
-- [Fazt](https://www.youtube.com/@FaztTech), otro canal donde veía tutoriales.
+- [Oh My Zsh](https://ohmyz.sh), para administrar la configuración de zsh.
+- [Powerlevel10k](https://github.com/romkatv/powerlevel10k), de romkatv, para el prompt.
+- El [starter de LazyVim](https://github.com/LazyVim/starter), de folke, como base de la configuración de Neovim.
+- [Night Owl para kitty](https://github.com/Glazy/night-owl-kitty-theme), de Luke Glazebrook, como tema de kitty.
+- Los [plugins](https://github.com/yazi-rs/plugins) y el [tema Dracula](https://github.com/yazi-rs/flavors) de yazi-rs.
+- [fastfetch](https://github.com/fastfetch-cli/fastfetch), para mostrar los datos del sistema.
 
-Después usé IA para ordenarlo todo y publicarlo, así que este repo es un desarrollo asistido por IA. Lo preparé con Claude, de Anthropic, que me ayudó a revisar cada archivo, corregir lo que no funcionaba, escribir el instalador con sus pruebas y redactar este README.
+Es un desarrollo asistido por IA: lo preparé con Claude, de Anthropic, que me ayudó a revisar cada archivo, corregir lo que no funcionaba, escribir el instalador con sus pruebas y redactar este README.
 
-El repo se apoya en el trabajo de [Oh My Zsh](https://ohmyz.sh), [Powerlevel10k](https://github.com/romkatv/powerlevel10k) de romkatv, el [starter de LazyVim](https://github.com/LazyVim/starter) de folke, [Night Owl para kitty](https://github.com/Glazy/night-owl-kitty-theme) de Luke Glazebrook, los [plugins](https://github.com/yazi-rs/plugins) y el [tema Dracula](https://github.com/yazi-rs/flavors) de yazi-rs y [fastfetch](https://github.com/fastfetch-cli/fastfetch).
+## Agradecimientos
+
+Aprendí a armar esta configuración con las guías y los videos de:
+
+- [Josean Martinez](https://www.josean.com/), por su [guía para la terminal de macOS](https://www.josean.com/posts/how-to-setup-alacritty-terminal) y sus [dotfiles](https://github.com/josean-dev/dev-environment-files).
+- [HolaMundo](https://www.youtube.com/@HolaMundoDev), de Nicolás Schürmann, por sus videos sobre la terminal.
+- [FernuDev](https://github.com/FernuDev), por sus videos sobre Linux.
+- [Fazt](https://www.youtube.com/@FaztTech), por sus tutoriales de programación, que sigo como guía general.
 
 ## Licencia
 
