@@ -1,4 +1,4 @@
-# mac-estilo-hyprland
+# kitty-estilo-hyprland
 
 Con esta configuración, la terminal de mi Mac se maneja como mi Hyprland de Linux. En kitty, Cmd hace de tecla Super y Cmd+Enter abre un panel nuevo que se acomoda solo, como en el layout dwindle. El panel activo lleva un borde cian y las pestañas hacen de workspaces. Alrededor van zsh, Neovim con LazyVim, yazi, fastfetch, bat y nano, ya configurados.
 
@@ -118,8 +118,8 @@ Necesitas macOS con [Homebrew](https://brew.sh).
 1. Clona el repo en una carpeta donde vaya a quedarse. Los enlaces apuntan ahí, así que si después la mueves tienes que volver a correr el instalador.
 
    ```sh
-   git clone https://github.com/renZyntax/mac-estilo-hyprland.git ~/mac-estilo-hyprland
-   cd ~/mac-estilo-hyprland
+   git clone https://github.com/renZyntax/kitty-estilo-hyprland.git ~/kitty-estilo-hyprland
+   cd ~/kitty-estilo-hyprland
    ```
 
 2. Instala los programas del `Brewfile`:
@@ -137,7 +137,7 @@ Necesitas macOS con [Homebrew](https://brew.sh).
 4. Desde la carpeta del repo, enlaza la configuración:
 
    ```sh
-   cd ~/mac-estilo-hyprland
+   cd ~/kitty-estilo-hyprland
    ./instalar.sh todo
    ```
 
