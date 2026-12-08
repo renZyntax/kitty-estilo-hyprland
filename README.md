@@ -15,7 +15,7 @@ Lo armé de a pocos, con tutoriales y muchas pruebas, y lo comparto para que no 
 | `fastfetch/` | Los datos del sistema con el logo de Arch. |
 | `bat/` | Las líneas largas ajustadas al ancho de la terminal. |
 | `nano/` | Números de línea, ajuste de líneas largas, sangría automática y tabulación de 4 espacios. |
-| `Brewfile` | Los programas que instala Homebrew: kitty, Neovim, yazi, fastfetch, bat, nano, eza, Powerlevel10k, los dos plugins de zsh, ripgrep, fd, fzf, lazygit, glow, zoxide, Node, tree-sitter, tmux, zellij, pipes.sh y la fuente Meslo Nerd Font. Oh My Zsh se instala aparte. |
+| `Brewfile` | Los programas que instala Homebrew: kitty, Neovim, yazi, fastfetch, bat, nano, eza, Powerlevel10k, los dos plugins de zsh, ripgrep, fd, fzf, lazygit, glow, zoxide, Node, tree-sitter, tmux, zellij y pipes.sh. Oh My Zsh se instala aparte. |
 | `instalar.sh` | El instalador, que enlaza cada archivo donde lo busca su programa. |
 
 ## El kitten dwindle

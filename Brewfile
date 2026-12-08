@@ -1,9 +1,9 @@
 # Brewfile: lo que usa esta configuración. Se instala todo con: brew bundle
 # Oh My Zsh no está en Homebrew: se instala con su script (ver el README).
 
-# Terminal y letra con íconos
+# La terminal. Trae sus propios íconos (Symbols Nerd Font), así que no hace falta
+# instalar una Nerd Font aparte.
 cask "kitty"
-cask "font-meslo-lg-nerd-font"
 
 # zsh: prompt, sugerencias y resaltado
 brew "powerlevel10k"
