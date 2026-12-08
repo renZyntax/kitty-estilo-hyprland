@@ -3,7 +3,7 @@ return {
     "mikavilpas/yazi.nvim",
     event = "VeryLazy",
     keys = {
-      { "<leader>fy", "<cmd>Yazi<cr>",     desc = "Yazi (current file)" },
+      { "<leader>fy", "<cmd>Yazi<cr>", desc = "Yazi (current file)" },
       { "<leader>fY", "<cmd>Yazi cwd<cr>", desc = "Yazi (cwd)" },
     },
     opts = {
