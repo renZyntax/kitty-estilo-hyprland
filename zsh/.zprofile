@@ -5,3 +5,9 @@ if [[ -x /opt/homebrew/bin/brew ]]; then
 elif [[ -x /usr/local/bin/brew ]]; then
   eval "$(/usr/local/bin/brew shellenv)"
 fi
+
+# Lo tuyo para el inicio de sesión (tu PATH y lo que imprima algo al abrir la
+# terminal) va en ~/.zprofile.local, fuera del repo.
+if [[ -r ~/.zprofile.local ]]; then
+  source ~/.zprofile.local
+fi

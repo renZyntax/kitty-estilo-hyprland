@@ -157,7 +157,7 @@ Necesitas macOS con [Homebrew](https://brew.sh).
 
 ## Cómo personalizarlo
 
-Tus alias privados, las rutas de tus proyectos y tus claves van en `~/.zshrc.local`. `.zshrc` lo carga al final, y como ese archivo queda fuera del repo, no se sube por accidente.
+Tus alias privados, las rutas de tus proyectos y tus claves van en `~/.zshrc.local`, que `.zshrc` carga al final. Tu PATH y lo que imprima algo al abrir la terminal van en `~/.zprofile.local`, que `.zprofile` carga antes: si ese texto saliera desde `~/.zshrc.local`, Powerlevel10k lo mostraría con una advertencia. Los dos archivos quedan fuera del repo, así que no se suben por accidente.
 
 `kitten themes` cambia el tema de kitty. Escribe a través de los enlaces, así que el cambio queda en `kitty/current-theme.conf` y `kitty/kitty.conf` del repo. Los bordes cian y rojo se mantienen porque están en `kitty/borders.conf`, que kitty lee después del tema. Si prefieres los del tema, borra la línea `include borders.conf` al final de `kitty.conf`.
 
