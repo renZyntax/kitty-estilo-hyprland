@@ -2,7 +2,7 @@
 
 kitty llama a draw_title(data) al dibujar cada pestaña: es el {custom} de
 tab_title_template en kitty.conf, que le antepone el número de la pestaña (el de
-Cmd+1…9). Sin un nombre puesto con Shift+Cmd+I, va el último tramo de la carpeta
+Cmd+1…9). Sin un nombre puesto con Cmd+Shift+I, va el último tramo de la carpeta
 del panel activo.
 """
 

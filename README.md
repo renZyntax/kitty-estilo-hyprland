@@ -8,7 +8,7 @@ Lo armé de a pocos, con tutoriales y muchas pruebas, y lo comparto para que no 
 
 | Carpeta | Qué trae |
 | --- | --- |
-| `kitty/` | Los atajos con Cmd, el kitten `dwindle_split.py`, un borde cian en el panel activo y rojo en los demás, el tema Night Owl, una estela detrás del cursor y la ventana sin barra de título, maximizada al abrir. |
+| `kitty/` | Los atajos con Cmd, el kitten `dwindle_split.py`, el nombre de cada panel y de cada pestaña, un borde cian en el panel activo y rojo en los demás, el tema Night Owl, una estela detrás del cursor y la ventana sin la barra de título de macOS, maximizada al abrir. |
 | `zsh/` | Oh My Zsh con su plugin de git, el prompt Powerlevel10k, sugerencias sacadas del historial, resaltado de comandos, `ls` con íconos (eza) y alias cortos. |
 | `nvim/` | LazyVim con soporte para Python, TypeScript, C y C++ y JSON, el tema fluoromachine, una portada con banner propio, Harpoon, Undotree, Neo-tree y yazi dentro del editor. |
 | `yazi/` | Vista previa de markdown con glow, el estado de git de cada archivo, un filtro que busca mientras escribes y el tema Dracula. |
@@ -43,6 +43,14 @@ El kitten `dwindle_split.py` mide el panel activo en píxeles y decide como Hypr
 
 Cada pestaña admite hasta 5 paneles, porque con más ya no se lee ninguno: con 5 abiertos, Cmd+Enter no hace nada. El patrón se ve en el layout splits, que es el que kitty usa al abrir; los otros layouts de Cmd+L acomodan los paneles a su manera.
 
+## El nombre de cada panel
+
+Con dos o más paneles a la vista, cada uno lleva arriba una barra con el programa que corre, su carpeta y, si lo tiene, un título, como `claude · tienda · Carrito` o `nvim · tienda · app.py`. La del panel activo va en cian, igual que su borde. La sumé porque suelo tener abiertas varias sesiones de Claude y de otros agentes a la vez, y así no las confundo.
+
+El programa sale del proceso que está en primer plano, así que la barra reconoce `claude`, `nvim` o cualquier otro programa sin que configures nada. El título es el nombre que le pongas al panel con Cmd+I o, si no tiene uno, el que ponga el programa. A una sesión de Claude Code puedes darle nombre al abrirla, con `claude -n Carrito`, o después, con `/rename Carrito`. Mientras el shell espera una orden, la barra muestra solo el shell y la carpeta, como `zsh · tienda`.
+
+Con dos o más workspaces aparece la barra de pestañas, donde cada una muestra su número y la carpeta de su panel activo, o el nombre que le pongas con Cmd+Shift+I. Las barras de los paneles las arma `kitty/window_title_bar.py`, y las pestañas, `kitty/tab_bar.py`. kitty incorporó las barras por panel en su versión 0.46; si tienes una anterior, actualízala con `brew upgrade --cask kitty`.
+
 ## Atajos
 
 ### kitty
@@ -59,11 +67,13 @@ Están en `kitty/kitty.conf`, cada uno con su comentario. Además, `Ctrl+Cmd+,`,
 | Cmd+R | Entra al modo de cambio de tamaño: ajustas con las flechas y sales con Enter o Esc |
 | Cmd+B | Empareja el tamaño de los paneles |
 | Cmd+Shift+S | Intercambia dos paneles: kitty pone una letra sobre cada uno y eliges con ella |
+| Cmd+I | Le pone nombre al panel activo; si lo dejas vacío, vuelve al automático |
 | Cmd+L | Pasa al siguiente layout: splits, stack, grid, tall y fat |
 | Cmd+T | Abre una workspace nueva en la carpeta actual |
 | Cmd+1 a Cmd+9 | Va a la workspace de ese número, si ya existe |
 | Cmd+Shift+] y Cmd+Shift+[ | Pasa a la workspace siguiente o a la anterior |
 | Cmd+Shift+Enter | Lleva el panel activo a una workspace nueva |
+| Cmd+Shift+I | Le pone nombre a la workspace activa |
 
 ### Neovim
 
@@ -150,6 +160,8 @@ Necesitas macOS con [Homebrew](https://brew.sh).
 Tus alias privados, las rutas de tus proyectos y tus claves van en `~/.zshrc.local`. `.zshrc` lo carga al final, y como ese archivo queda fuera del repo, no se sube por accidente.
 
 `kitten themes` cambia el tema de kitty. Escribe a través de los enlaces, así que el cambio queda en `kitty/current-theme.conf` y `kitty/kitty.conf` del repo. Los bordes cian y rojo se mantienen porque están en `kitty/borders.conf`, que kitty lee después del tema. Si prefieres los del tema, borra la línea `include borders.conf` al final de `kitty.conf`.
+
+El texto de cada barra de panel va al centro. Para moverlo, cambia `center` por `left` o `right` en la línea `window_title_bar_align` de `kitty/kitty.conf`. Si no quieres las barras, pon `0` en `window_title_bar_min_windows`.
 
 `p10k configure` cambia el estilo del prompt, pero borra `~/.p10k.zsh` y escribe uno nuevo en su lugar, de modo que el archivo deja de ser un enlace al repo. Para guardar el nuevo prompt en el repo, corre esto desde su carpeta:
 
