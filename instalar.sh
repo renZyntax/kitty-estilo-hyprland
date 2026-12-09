@@ -53,8 +53,9 @@ Enlaza la configuración del repo en tu Mac. Si ya tienes un archivo en ese luga
 lo renombra con .respaldo-AAAAMMDD-HHMMSS: no borra nada.
 
 Partes:
-  kitty      kitty.conf, borders.conf, current-theme.conf, startup.conf y el
-             kitten dwindle_split.py, en $config/kitty
+  kitty      kitty.conf, borders.conf, current-theme.conf, startup.conf, el
+             kitten dwindle_split.py y los nombres de paneles y pestañas
+             (window_title_bar.py y tab_bar.py), en $config/kitty
   zsh        .zshrc, .zprofile, .p10k.zsh y .hushlogin, en tu carpeta personal
   nvim       la carpeta $config/nvim entera
   yazi       yazi.toml, keymap.toml, theme.toml, init.lua, package.toml y el
@@ -111,7 +112,7 @@ link_item() {
 install_kitty() {
   local file
   for file in kitty.conf borders.conf current-theme.conf startup.conf \
-    dwindle_split.py; do
+    dwindle_split.py window_title_bar.py tab_bar.py; do
     link_item "kitty/$file" "$CONFIG_DIR/kitty/$file"
   done
 }
