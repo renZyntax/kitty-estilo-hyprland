@@ -82,10 +82,23 @@ is_part() {
   return 1
 }
 
-# Enlaza $1 (ruta dentro del repo) en $2. Si en $2 ya hay otra cosa, la renombra
-# con .respaldo-<fecha> antes; si $2 ya lleva al mismo archivo del repo, no hace nada.
+# Renombra $1 con .respaldo-<fecha>; si ese nombre ya existe, le suma -1, -2…
+back_up() {
+  local target="$1" backup n=1
+  backup="$target.respaldo-$STAMP"
+  while [[ -e "$backup" || -L "$backup" ]]; do
+    backup="$target.respaldo-$STAMP-$n"
+    n=$((n + 1))
+  done
+  mv "$target" "$backup"
+  BACKUP_COUNT=$((BACKUP_COUNT + 1))
+  report "respaldo" "$(pretty_path "$backup")"
+}
+
+# Enlaza $1 (ruta dentro del repo) en $2. Si en $2 ya hay otra cosa, la respalda
+# antes; si $2 ya lleva al mismo archivo del repo, no hace nada.
 link_item() {
-  local src="$REPO_DIR/$1" dest="$2" backup n=1
+  local src="$REPO_DIR/$1" dest="$2"
 
   [[ -e "$src" ]] || die "falta $1 en el repo"
   # -ef compara el archivo real: cubre el enlace directo y también una carpeta
@@ -96,14 +109,7 @@ link_item() {
   fi
   mkdir -p "$(dirname "$dest")"
   if [[ -e "$dest" || -L "$dest" ]]; then
-    backup="$dest.respaldo-$STAMP"
-    while [[ -e "$backup" || -L "$backup" ]]; do
-      backup="$dest.respaldo-$STAMP-$n"
-      n=$((n + 1))
-    done
-    mv "$dest" "$backup"
-    BACKUP_COUNT=$((BACKUP_COUNT + 1))
-    report "respaldo" "$(pretty_path "$backup")"
+    back_up "$dest"
   fi
   ln -s "$src" "$dest"
   report "enlazado" "$(pretty_path "$dest")"
@@ -140,6 +146,42 @@ install_nvim() {
   fi
 }
 
+# Verdadero si $2 es un plugin o un tema que ya pkg instala en la configuración $1:
+# una carpeta (no un enlace) que termina en .yazi, dentro de plugins/ o flavors/.
+is_yazi_package() {
+  local dir="$1" target="$2" parent
+  [[ -d "$target" && ! -L "$target" && "$target" == *.yazi ]] || return 1
+  parent="$(dirname "$target")"
+  [[ "$parent" -ef "$dir/plugins" || "$parent" -ef "$dir/flavors" ]]
+}
+
+# Corre ya pkg install en $1 hasta que termine bien, con 10 intentos como mucho.
+# Si ya tenías un plugin o el tema con otro contenido, yazi se detiene y pide
+# borrarlo o pisarlo con --discard: en lugar de eso, se respalda y se repite.
+# Ante cualquier otra falla, muestra el mensaje de ya.
+install_yazi_packages() {
+  local dir="$1" output target attempt=1
+  # Las comillas invertidas son parte del mensaje de yazi, no un comando.
+  # shellcheck disable=SC2016
+  local pattern='delete it from `([^`]+)`'
+
+  until output="$(YAZI_CONFIG_HOME="$dir" ya pkg install 2>&1)"; do
+    target=""
+    if [[ $output =~ $pattern ]]; then
+      target="${BASH_REMATCH[1]}"
+    fi
+    if ((attempt == 10)) || ! is_yazi_package "$dir" "$target"; then
+      printf '%s\n' "$output" | sed 's/^/    /' >&2
+      warn "ya pkg install no terminó; su mensaje está arriba. Cuando lo resuelvas,
+         ejecuta de nuevo: ./instalar.sh yazi"
+      return 0
+    fi
+    back_up "$target"
+    attempt=$((attempt + 1))
+  done
+  report "instalados" "los plugins y el tema"
+}
+
 # Archivo por archivo y no la carpeta entera: ya pkg install escribe en plugins/
 # y flavors/, y eso no debe caer dentro del repo.
 install_yazi() {
@@ -153,9 +195,7 @@ install_yazi() {
     return 0
   fi
   report "instalando" "los plugins y el tema de package.toml (ya pkg install)"
-  if ! YAZI_CONFIG_HOME="$dir" ya pkg install; then
-    warn "ya pkg install falló (¿sin internet?); ejecútalo de nuevo más tarde"
-  fi
+  install_yazi_packages "$dir"
 }
 
 install_fastfetch() {

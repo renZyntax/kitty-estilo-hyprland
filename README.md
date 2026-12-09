@@ -151,7 +151,7 @@ Necesitas macOS con [Homebrew](https://brew.sh).
    ./instalar.sh todo
    ```
 
-   También puedes elegir partes, por ejemplo `./instalar.sh kitty zsh`, y sin argumentos el instalador muestra la ayuda. Si ya tenías un archivo donde va un enlace, lo renombra con `.respaldo-` y la fecha en lugar de borrarlo. Lo que ya está enlazado no lo toca, así que puedes correrlo las veces que quieras. La parte de yazi descarga además sus plugins y su tema con `ya pkg install`, y para eso necesita internet.
+   También puedes elegir partes, por ejemplo `./instalar.sh kitty zsh`, y sin argumentos el instalador muestra la ayuda. Si ya tenías un archivo donde va un enlace, lo renombra con `.respaldo-` y la fecha en lugar de borrarlo. Lo que ya está enlazado no lo toca, así que puedes correrlo las veces que quieras. La parte de yazi descarga además sus plugins y su tema con `ya pkg install`, y para eso necesita internet. Si ya tenías alguno de ellos con otro contenido, yazi no lo reemplaza: el instalador lo renombra con `.respaldo-` y vuelve a intentarlo.
 
 5. Cierra la terminal y abre kitty. La primera vez que abras Neovim, LazyVim descarga sus plugins; espera a que termine.
 
