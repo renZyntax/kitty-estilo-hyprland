@@ -1,0 +1,4 @@
+# Configuración de pytest: las pruebas de tests/ importan el kitten desde kitty/.
+[tool.pytest.ini_options]
+pythonpath = ["kitty"]
+testpaths = ["tests"]
