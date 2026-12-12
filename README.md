@@ -47,7 +47,7 @@ Cada pestaña admite hasta 5 paneles, porque con más ya no se lee ninguno: con 
 
 ## El nombre de cada panel
 
-Con dos o más paneles a la vista, cada uno lleva arriba una barra con el programa que corre, su carpeta y, si lo tiene, un título, como `claude · tienda · Carrito` o `nvim · tienda · app.py`. La del panel activo va en cian, igual que su borde. La sumé porque suelo tener abiertas varias sesiones de Claude y de otros agentes a la vez, y así no las confundo.
+Cada panel lleva arriba una barra con el programa que corre, su carpeta y, si lo tiene, un título, como `claude · tienda · Carrito` o `nvim · tienda · app.py`. La del panel activo va en cian, igual que su borde. La sumé porque suelo tener abiertas varias sesiones de Claude y de otros agentes a la vez, y así no las confundo. Sale siempre, también con un solo panel, así que no aparece de golpe cuando abres el segundo.
 
 El programa sale del proceso que está en primer plano, así que la barra reconoce `claude`, `nvim` o cualquier otro programa sin que configures nada. El título es el nombre que le pongas al panel con Cmd+I o, si no tiene uno, el que ponga el programa. A una sesión de Claude Code puedes darle nombre al abrirla, con `claude -n Carrito`, o después, con `/rename Carrito`. Mientras el shell espera una orden, la barra muestra solo el shell y la carpeta, como `zsh · tienda`.
 
@@ -166,7 +166,7 @@ Tus alias privados, las rutas de tus proyectos y tus claves van en `~/.zshrc.loc
 
 `kitten themes` cambia el tema de kitty. Escribe a través de los enlaces, así que el cambio queda en `kitty/current-theme.conf` y `kitty/kitty.conf` del repo. Los bordes cian y rojo se mantienen porque están en `kitty/borders.conf`, que kitty lee después del tema. Si prefieres los del tema, borra la línea `include borders.conf` al final de `kitty.conf`.
 
-El texto de cada barra de panel va al centro. Para moverlo, cambia `center` por `left` o `right` en la línea `window_title_bar_align` de `kitty/kitty.conf`. Si no quieres las barras, pon `0` en `window_title_bar_min_windows`.
+El texto de cada barra de panel va al centro. Para moverlo, cambia `center` por `left` o `right` en la línea `window_title_bar_align` de `kitty/kitty.conf`. Si no quieres las barras, pon `0` en `window_title_bar_min_windows`; con `2`, solo salen cuando hay dos o más paneles a la vista.
 
 Las esquinas redondeadas salen de `window_border_radius`, también en `kitty/kitty.conf`: con `0` quedan rectas, y kitty las trae desde la versión 0.49. El borde que se ve con un solo panel sale de `draw_window_borders_for_single_window`.
 
