@@ -1,6 +1,8 @@
 # kitty-estilo-hyprland
 
-![kitty con cuatro paneles: Neovim en el activo, con el borde cian, y yazi, pytest y py app.py en los otros tres](docs/captura.png)
+![kitty abre cinco paneles uno tras otro, con yazi, Neovim, py app.py, pytest y ls, y luego los pasa por sus cinco layouts](docs/demo.gif)
+
+En el GIF, Cmd+Enter abre cada panel, Cmd+flechas pasa de un panel a otro y Cmd+L recorre los cinco layouts.
 
 Con esta configuración, la terminal de mi Mac se maneja como mi Hyprland en Fedora. En kitty, Cmd hace de tecla Super y Cmd+Enter abre un panel nuevo que se acomoda solo, como en el layout dwindle. El panel activo lleva un borde cian y las pestañas hacen de workspaces. Alrededor van zsh, Neovim con LazyVim, yazi, fastfetch, bat y nano, ya configurados.
 
@@ -48,6 +50,8 @@ Cada pestaña admite hasta 5 paneles, porque con más ya no se lee ninguno: con 
 ## El nombre de cada panel
 
 Cada panel lleva arriba una barra con el programa que corre, su carpeta y, si lo tiene, un título, como `claude · tienda · Carrito` o `nvim · tienda · app.py`. La del panel activo va en cian, igual que su borde, y las de los demás, en un cian más apagado. La sumé porque suelo tener abiertas varias sesiones de Claude y de otros agentes a la vez, y así no las confundo. Sale siempre, también con un solo panel, así que no aparece de golpe cuando abres el segundo.
+
+![Cuatro paneles con su barra: nvim · tienda · app.py en el activo, en cian, y en un cian más apagado yazi · tienda arriba a la derecha y zsh · tienda en los dos de abajo; al pie, las pestañas WorkSpace 1, en cian, y WorkSpace 2 · notas](docs/captura.png)
 
 El programa sale del proceso que está en primer plano, así que la barra reconoce `claude`, `nvim` o cualquier otro programa sin que configures nada. El título es el nombre que le pongas al panel con Cmd+I o, si no tiene uno, el que ponga el programa. A una sesión de Claude Code puedes darle nombre al abrirla, con `claude -n Carrito`, o después, con `/rename Carrito`. Mientras el shell espera una orden, la barra muestra solo el shell y la carpeta, como `zsh · tienda`.
 
