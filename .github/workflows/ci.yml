@@ -1,0 +1,48 @@
+# Revisa el código en cada push y en cada pull request a main:
+# - ruff, en los .py de kitty/: errores y formato;
+# - shellcheck, en cada .sh del repo.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ruff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # El repo no trae config de ruff: valen las reglas por defecto de esta versión,
+      # que cambian de una versión a otra. Si actualizas ruff en tu equipo, cambia
+      # también el número en los dos pasos.
+      - name: Errores
+        uses: astral-sh/ruff-action@v4
+        with:
+          version: "0.17.6"
+          args: check
+      - name: Formato
+        uses: astral-sh/ruff-action@v4
+        with:
+          version: "0.17.6"
+          args: format --check --diff
+
+  shellcheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Scripts .sh
+        run: |
+          shellcheck --version
+          git ls-files -z '*.sh' | xargs -0 shellcheck
