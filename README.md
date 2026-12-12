@@ -47,11 +47,11 @@ Cada pestaña admite hasta 5 paneles, porque con más ya no se lee ninguno: con 
 
 ## El nombre de cada panel
 
-Cada panel lleva arriba una barra con el programa que corre, su carpeta y, si lo tiene, un título, como `claude · tienda · Carrito` o `nvim · tienda · app.py`. La del panel activo va en cian, igual que su borde. La sumé porque suelo tener abiertas varias sesiones de Claude y de otros agentes a la vez, y así no las confundo. Sale siempre, también con un solo panel, así que no aparece de golpe cuando abres el segundo.
+Cada panel lleva arriba una barra con el programa que corre, su carpeta y, si lo tiene, un título, como `claude · tienda · Carrito` o `nvim · tienda · app.py`. La del panel activo va en cian, igual que su borde, y las de los demás, en un cian más apagado. La sumé porque suelo tener abiertas varias sesiones de Claude y de otros agentes a la vez, y así no las confundo. Sale siempre, también con un solo panel, así que no aparece de golpe cuando abres el segundo.
 
 El programa sale del proceso que está en primer plano, así que la barra reconoce `claude`, `nvim` o cualquier otro programa sin que configures nada. El título es el nombre que le pongas al panel con Cmd+I o, si no tiene uno, el que ponga el programa. A una sesión de Claude Code puedes darle nombre al abrirla, con `claude -n Carrito`, o después, con `/rename Carrito`. Mientras el shell espera una orden, la barra muestra solo el shell y la carpeta, como `zsh · tienda`.
 
-Con dos o más workspaces aparece la barra de pestañas, donde cada una se llama `WorkSpace` y su número, el de Cmd+1 a Cmd+9. Si le pones nombre a una con Cmd+Shift+I, se suma al lado, como en los paneles: `WorkSpace 2 · backend`. Las barras de los paneles las arma `kitty/window_title_bar.py`, y las pestañas, `kitty/tab_bar.py`. kitty incorporó las barras por panel en su versión 0.46; si tienes una anterior, actualízala con `brew upgrade --cask kitty`.
+Con dos o más workspaces aparece la barra de pestañas, donde cada una se llama `WorkSpace` y su número, el de Cmd+1 a Cmd+9. La activa va en cian y las demás, en el cian apagado de las barras. Si le pones nombre a una con Cmd+Shift+I, se suma al lado, como en los paneles: `WorkSpace 2 · backend`. Las barras de los paneles las arma `kitty/window_title_bar.py`, y las pestañas, `kitty/tab_bar.py`. kitty incorporó las barras por panel en su versión 0.46; si tienes una anterior, actualízala con `brew upgrade --cask kitty`.
 
 ## Atajos
 
@@ -164,7 +164,7 @@ Necesitas macOS con [Homebrew](https://brew.sh).
 
 Tus alias privados, las rutas de tus proyectos y tus claves van en `~/.zshrc.local`, que `.zshrc` carga al final. Tu PATH y lo que imprima algo al abrir la terminal van en `~/.zprofile.local`, que `.zprofile` carga antes: si ese texto saliera desde `~/.zshrc.local`, Powerlevel10k lo mostraría con una advertencia. Los dos archivos quedan fuera del repo, así que no se suben por accidente.
 
-`kitten themes` cambia el tema de kitty. Escribe a través de los enlaces, así que el cambio queda en `kitty/current-theme.conf` y `kitty/kitty.conf` del repo. Los bordes cian y rojo se mantienen porque están en `kitty/borders.conf`, que kitty lee después del tema. Si prefieres los del tema, borra la línea `include borders.conf` al final de `kitty.conf`.
+`kitten themes` cambia el tema de kitty. Escribe a través de los enlaces, así que el cambio queda en `kitty/current-theme.conf` y `kitty/kitty.conf` del repo. Los colores de los bordes, las barras y las pestañas se mantienen porque están en `kitty/borders.conf`, que kitty lee después del tema; para cambiar uno, edita su línea ahí. Si prefieres los del tema, borra la línea `include borders.conf` al final de `kitty.conf`.
 
 El texto de cada barra de panel va al centro. Para moverlo, cambia `center` por `left` o `right` en la línea `window_title_bar_align` de `kitty/kitty.conf`. Si no quieres las barras, pon `0` en `window_title_bar_min_windows`; con `2`, solo salen cuando hay dos o más paneles a la vista.
 
