@@ -9,9 +9,9 @@ integración con el shell.
   envoltorios. Mientras el shell espera órdenes, el shell.
 - carpeta: el último tramo de la carpeta de ese programa.
 - título: el nombre que le pusiste con Cmd+I o, si no, el que pone el programa
-  (Claude Code pone el tema de la sesión o el nombre de `claude -n`). Mientras el
-  shell espera, ninguno: su título repetiría la carpeta, y el de Oh My Zsh dice tu
-  usuario y el nombre de tu Mac.
+  (Claude Code pone el tema de la sesión o el nombre de `claude -n`), sin repetir
+  el programa ni la carpeta. Mientras el shell espera, ninguno: su título repetiría
+  la carpeta, y el de Oh My Zsh dice tu usuario y el nombre de tu Mac.
 """
 
 from __future__ import annotations
@@ -31,6 +31,17 @@ SHELLS = frozenset({"bash", "dash", "fish", "ksh", "nu", "sh", "tcsh", "zsh"})
 def get_program_name(command: str) -> str:
     """Devuelve el nombre del programa de una orden: «-zsh» y «/bin/zsh» dan «zsh»."""
     return Path(command).name.lstrip("-")
+
+
+def strip_version(name: str) -> str:
+    """Devuelve el nombre en minúsculas y sin versión: «python3» da «python»."""
+    return name.lower().rstrip("0123456789.")
+
+
+def is_same_program(name: str, program: str) -> bool:
+    """Indica si dos nombres son del mismo programa: «python3» y «Python» lo son."""
+    base = strip_version(name)
+    return bool(base) and base == strip_version(program)
 
 
 def get_folder_name(path: str | None) -> str:
@@ -53,16 +64,34 @@ def build_title(
         detail = ""
     else:
         words = title.split(maxsplit=1)
-        first_program = get_program_name(words[0]) if words else ""
-        # Recién lanzada una orden, el shell puede seguir en primer plano unos
-        # milisegundos; el título que puso el shell es la orden entera y dice cuál es.
+        first_word = words[0] if words else ""
+        rest = words[1] if len(words) > 1 else ""
+        # «Yazi: tienda» es un rótulo que pone el propio programa, no una orden.
+        is_label = first_word.endswith(":")
+        if is_label:
+            first_program = first_word[:-1].lower()
+        else:
+            first_program = get_program_name(first_word)
+        # Recién lanzada una orden, kitty todavía puede ver al shell en primer plano
+        # unos milisegundos; el título dice cuál es el programa.
         if program in SHELLS and first_program:
             program = first_program
-        # Sin repetir el programa: «nvim cv.tex» queda «cv.tex».
         if first_program == program:
-            detail = words[1] if len(words) > 1 else ""
+            # Sin repetir el programa: «nvim cv.tex» queda «cv.tex».
+            detail = rest
+        elif is_same_program(first_program, program) and (
+            is_label or first_program.islower()
+        ):
+            # El mismo programa con otro nombre: `python3 app.py` corre como «Python».
+            # Manda lo que escribiste, salvo que sea un rótulo.
+            if not is_label:
+                program = first_program
+            detail = rest
         else:
             detail = title
+        # Sin repetir la carpeta: yazi titula «Yazi: tienda» estando en tienda.
+        if detail == folder:
+            detail = ""
     return SEPARATOR.join(part for part in (program, folder, detail) if part)
 
 
