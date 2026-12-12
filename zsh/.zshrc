@@ -21,6 +21,15 @@ ZSH_THEME=""
 plugins=(git)
 source "$ZSH/oh-my-zsh.sh"
 
+# Oh My Zsh ya pone el título de la terminal, y lo arma con los alias resueltos: con
+# `n app.py`, la barra del panel dice «nvim · carpeta · app.py». Por eso se le pide a
+# la integración de kitty que no ponga encima el suyo, que es la orden tal como la
+# escribiste; así, además, las barras se redibujan menos veces.
+if [[ -n $KITTY_SHELL_INTEGRATION ]] &&
+  (( $+functions[omz_termsupport_preexec] )); then
+  KITTY_SHELL_INTEGRATION+=" no-title"
+fi
+
 # --- Alias cortos ---
 
 alias py='python3'
@@ -37,9 +46,10 @@ alias pipes='pipes.sh'
 # uz archivo.zip destino/: descomprime con la herramienta de macOS
 alias uz='ditto -x -k'
 
-# ls con íconos (eza). Los tres de abajo también pasan por eza:
+# ls con íconos (eza); con auto salen en la terminal, pero no al mandar la lista a
+# otro programa o a un archivo. Los tres de abajo también pasan por eza:
 # lp, solo los .py; lt, solo los .txt; ld, solo las carpetas.
-alias ls='eza --icons=always'
+alias ls='eza --icons=auto'
 alias lp='ls -lha *.py'
 alias lt='ls -lha *.txt'
 alias ld='ls -lha -d */'
@@ -51,9 +61,15 @@ tc() {
   touch "$1.cpp" "$1.h"
 }
 
-# cpp archivo.cpp: compila con g++, lo corre y borra el ejecutable
+# cpp archivo.cpp: compila con g++, lo corre y borra el ejecutable. El ejecutable
+# lleva el nombre del archivo sin su extensión; si el archivo no tiene una, se
+# llamarían igual y el compilador escribiría encima del código.
 cpp() {
-  local exe="${1%.cpp}"
+  local exe="${1:r}"
+  if [[ -z $1 || $exe == "$1" ]]; then
+    print -u2 "Uso: cpp archivo.cpp"
+    return 1
+  fi
   if g++ -o "$exe" "$1"; then
     "${exe:a}"
     rm "$exe"
@@ -62,7 +78,11 @@ cpp() {
 
 # x archivo.c: lo mismo, pero con gcc
 x() {
-  local exe="${1%.c}"
+  local exe="${1:r}"
+  if [[ -z $1 || $exe == "$1" ]]; then
+    print -u2 "Uso: x archivo.c"
+    return 1
+  fi
   if gcc -o "$exe" "$1"; then
     "${exe:a}"
     rm "$exe"
