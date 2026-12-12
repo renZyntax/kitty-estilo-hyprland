@@ -17,7 +17,7 @@ Lo armé de a pocos, con tutoriales y muchas pruebas, y lo comparto para que no 
 | `fastfetch/` | Los datos del sistema con el logo de Arch. |
 | `bat/` | Las líneas largas ajustadas al ancho de la terminal. |
 | `nano/` | Números de línea, ajuste de líneas largas, sangría automática y tabulación de 4 espacios. |
-| `Brewfile` | Los programas que instala Homebrew: kitty, Neovim, yazi, fastfetch, bat, nano, eza, Powerlevel10k, los dos plugins de zsh, ripgrep, fd, fzf, lazygit, glow, zoxide, Node, tree-sitter, tmux, zellij y pipes.sh. Oh My Zsh se instala aparte. |
+| `Brewfile` | Los programas que instala Homebrew: kitty, Neovim, yazi, fastfetch, bat, nano, eza, Powerlevel10k, los dos plugins de zsh, ripgrep, fd, fzf, lazygit, glow, Node, tree-sitter y pipes.sh. Oh My Zsh se instala aparte. |
 | `instalar.sh` | El instalador, que enlaza cada archivo donde lo busca su programa. |
 
 ## El kitten dwindle
@@ -115,7 +115,6 @@ Para copiar la ruta del archivo, yazi ya trae `c` y luego `c`.
 | Alias | Qué hace |
 | --- | --- |
 | `n`, `y`, `b`, `f` | Abren nvim, yazi, bat y fastfetch |
-| `t`, `z` | Abren tmux y zellij |
 | `py`, `c`, `e`, `o` | Corren python3, clear, exit y open |
 | `ls` | Lista con íconos; `lp`, `lt` y `ld` muestran solo los .py, los .txt o las carpetas |
 | `uz archivo.zip destino/` | Descomprime con la herramienta de macOS (ditto) |

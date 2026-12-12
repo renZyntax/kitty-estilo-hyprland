@@ -15,8 +15,6 @@ brew "eza"
 brew "bat"
 brew "fastfetch"
 brew "nano"            # el nano de macOS es pico y no lee ~/.nanorc
-brew "tmux"
-brew "zellij"
 brew "pipes-sh"
 
 # Neovim (LazyVim) y lo que necesita
@@ -31,4 +29,3 @@ brew "fzf"              # también busca en el historial de zsh (Ctrl+R)
 # yazi y sus vistas previas
 brew "yazi"
 brew "glow"
-brew "zoxide"
