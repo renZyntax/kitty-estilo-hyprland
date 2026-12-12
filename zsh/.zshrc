@@ -104,27 +104,31 @@ alias mvclass='mv *.h Encabezado/ && mv *.cpp Origen/'
 
 # Cargar nvm en cada terminal nueva tarda unos 0,25 s. Aquí Node queda en el PATH desde
 # el inicio (la versión más nueva que instalaste con nvm), con las mismas variables que
-# pone nvm, y nvm se carga recién la primera vez que lo escribes.
-export NVM_DIR="$HOME/.nvm"
-_nvm_node_bins=("$NVM_DIR"/versions/node/v*/bin(Nn[-1]))
-if (( ${#_nvm_node_bins} )); then
-  export NVM_BIN="${_nvm_node_bins[1]}"
-  export NVM_INC="${NVM_BIN:h}/include/node"
-  # Como nvm: quita las rutas de Node que traiga la shell de afuera, pone la suya
-  # primero y solo toca MANPATH si ya viene con algo.
-  path=("$NVM_BIN" "${(@)path:#$NVM_DIR/versions/node/*/bin}")
-  if [[ -n $MANPATH ]]; then
-    manpath=("${NVM_BIN:h}/share/man" "${(@)manpath:#$NVM_DIR/versions/node/*/share/man}")
-    export MANPATH
+# pone nvm, y nvm se carga recién la primera vez que lo escribes. Sin nvm no se define
+# nada: con el Node de Homebrew, el prompt mostraría «system» todo el tiempo.
+if [[ -s $HOME/.nvm/nvm.sh ]]; then
+  export NVM_DIR="$HOME/.nvm"
+  _nvm_node_bins=("$NVM_DIR"/versions/node/v*/bin(Nn[-1]))
+  if (( ${#_nvm_node_bins} )); then
+    export NVM_BIN="${_nvm_node_bins[1]}"
+    export NVM_INC="${NVM_BIN:h}/include/node"
+    # Como nvm: quita las rutas de Node que traiga la shell de afuera, pone la suya
+    # primero y solo toca MANPATH si ya viene con algo.
+    path=("$NVM_BIN" "${(@)path:#$NVM_DIR/versions/node/*/bin}")
+    if [[ -n $MANPATH ]]; then
+      manpath=("${NVM_BIN:h}/share/man"
+        "${(@)manpath:#$NVM_DIR/versions/node/*/share/man}")
+      export MANPATH
+    fi
   fi
+  unset _nvm_node_bins
+  nvm() {
+    unset -f nvm
+    [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+    [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+    nvm "$@"
+  }
 fi
-unset _nvm_node_bins
-nvm() {
-  unset -f nvm
-  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-  [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
-  nvm "$@"
-}
 
 # PATH sin carpetas repetidas: si una ya estaba, queda donde apareció primero.
 typeset -U path
