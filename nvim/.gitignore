@@ -6,3 +6,5 @@ debug
 foo.*
 *.log
 data
+# Tu banner propio para la portada (README, «Cómo personalizarlo»)
+scripts/logo.local.sh

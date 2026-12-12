@@ -1,3 +1,8 @@
+-- El banner de la portada sale de scripts/logo.sh. Si existe scripts/logo.local.sh, se usa
+-- ese: git lo ignora, así que ahí va el banner propio de cada uno.
+local scripts = vim.fn.stdpath("config") .. "/scripts/"
+local logo = vim.fn.filereadable(scripts .. "logo.local.sh") == 1 and "logo.local.sh" or "logo.sh"
+
 return {
   {
     "folke/snacks.nvim",
@@ -24,7 +29,7 @@ return {
         sections = {
           {
             section = "terminal",
-            cmd = vim.fn.stdpath("config") .. "/scripts/logo.sh",
+            cmd = scripts .. logo,
             height = 6,
             width = 80,
             ttl = 0,
