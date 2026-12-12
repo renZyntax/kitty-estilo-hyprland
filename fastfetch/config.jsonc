@@ -21,7 +21,8 @@
   { "type": "icons", "key": " Icons" },
   {"type": "custom","format": "└────────────────────────────────────────────────────────────┘"},
 
-  {"type": "custom","format": "┌───────────────────── ⚙️ Hardware ⚙️ ─────────────────────────┐"},
+  // En kitty, ⚙️ ocupa 2 celdas (en muchos editores, 1): por eso esta línea lleva 2 rayas menos.
+  {"type": "custom","format": "┌───────────────────── ⚙️ Hardware ⚙️ ───────────────────────┐"},
   // { "type": "separator", "string": "────── ⚙️ Hardware ⚙️ ──────" },
   { "type": "cpu", "key": "🧠 CPU" },
   { "type": "memory", "key": "🏔️ Memory" },
