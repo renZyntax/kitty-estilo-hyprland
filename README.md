@@ -8,7 +8,7 @@ Lo armé de a pocos, con tutoriales y muchas pruebas, y lo comparto para que no 
 
 | Carpeta | Qué trae |
 | --- | --- |
-| `kitty/` | Los atajos con Cmd, el kitten `dwindle_split.py`, el nombre de cada panel y de cada pestaña, un borde cian en el panel activo y rojo en los demás, el tema Night Owl, una estela detrás del cursor y la ventana sin la barra de título de macOS, maximizada al abrir. |
+| `kitty/` | Los atajos con Cmd, el kitten `dwindle_split.py`, el nombre de cada panel y de cada pestaña, un borde de esquinas redondeadas, cian en el panel activo y rojo en los demás, el tema Night Owl, una estela detrás del cursor y la ventana sin la barra de título de macOS, maximizada al abrir. |
 | `zsh/` | Oh My Zsh con su plugin de git, el prompt Powerlevel10k, sugerencias sacadas del historial, resaltado de comandos, `ls` con íconos (eza) y alias cortos. |
 | `nvim/` | LazyVim con soporte para Python, TypeScript, C y C++ y JSON, el tema fluoromachine, una portada con banner propio, Harpoon, Undotree, Neo-tree y yazi dentro del editor. |
 | `yazi/` | Vista previa de markdown con glow, el estado de git de cada archivo, un filtro que busca mientras escribes y el tema Dracula. |
@@ -55,7 +55,7 @@ Con dos o más workspaces aparece la barra de pestañas, donde cada una muestra 
 
 ### kitty
 
-Están en `kitty/kitty.conf`, cada uno con su comentario. Además, `Ctrl+Cmd+,`, que kitty trae de fábrica, recarga la configuración después de editarla. El foco sigue al mouse, así que el panel activo es el que tiene el puntero encima.
+Están en `kitty/kitty.conf`, cada uno con su comentario. Desde la versión 0.47, kitty vuelve a leer la configuración por su cuenta cada vez que guardas un archivo; con `Ctrl+Cmd+,`, que trae de fábrica, la recargas a mano. El foco sigue al mouse, así que el panel activo es el que tiene el puntero encima.
 
 | Atajo | Qué hace |
 | --- | --- |
@@ -69,10 +69,12 @@ Están en `kitty/kitty.conf`, cada uno con su comentario. Además, `Ctrl+Cmd+,`,
 | Cmd+Shift+S | Intercambia dos paneles: kitty pone una letra sobre cada uno y eliges con ella |
 | Cmd+I | Le pone nombre al panel activo; si lo dejas vacío, vuelve al automático |
 | Cmd+L | Pasa al siguiente layout: splits, stack, grid, tall y fat |
+| Cmd+Shift+F | Agranda el panel activo a toda la pestaña; al repetirlo, vuelve a su sitio |
 | Cmd+T | Abre una workspace nueva en la carpeta actual |
 | Cmd+1 a Cmd+9 | Va a la workspace de ese número, si ya existe |
 | Cmd+Shift+] y Cmd+Shift+[ | Pasa a la workspace siguiente o a la anterior |
 | Cmd+Shift+Enter | Lleva el panel activo a una workspace nueva |
+| Ctrl+Cmd+1 a Ctrl+Cmd+9 | Manda el panel activo a la workspace de ese número, si ya existe |
 | Cmd+Shift+I | Le pone nombre a la workspace activa |
 
 ### Neovim
@@ -91,6 +93,8 @@ La tecla líder es Espacio, como en LazyVim, y sus atajos de siempre están en [
 | Espacio c h | Alterna entre un .cpp y su .h |
 
 Neovim usa el portapapeles de macOS: lo que copias con `y` lo pegas con Cmd+V en cualquier aplicación, y lo que copias afuera lo pegas con `p`.
+
+Si abres una carpeta, por ejemplo con `nvim .`, aparece yazi para elegir el archivo. Los plugins no se actualizan solos: abre `:Lazy` y pulsa `U` cuando quieras ponerlos al día.
 
 ### yazi
 
@@ -113,13 +117,14 @@ Para copiar la ruta del archivo, yazi ya trae `c` y luego `c`.
 | `py`, `c`, `e`, `o` | Corren python3, clear, exit y open |
 | `ls` | Lista con íconos; `lp`, `lt` y `ld` muestran solo los .py, los .txt o las carpetas |
 | `uz archivo.zip destino/` | Descomprime con la herramienta de macOS (ditto) |
+| `j carpeta` | Salta a una carpeta que ya visitaste (zoxide); `ji` te deja elegirla de una lista |
 | `pipes` | Muestra la animación de tuberías de pipes.sh |
 | `cpp archivo.cpp`, `x archivo.c` | Compilan con g++ o gcc, corren el programa y borran el ejecutable |
 | `run` | Compila juntos todos los .cpp de la carpeta, corre el programa y lo borra |
 | `tc nombre` | Crea nombre.cpp y nombre.h |
 | `mvclass` | Mueve los .h a Encabezado/ y los .cpp a Origen/ |
 
-También están los alias de git de Oh My Zsh, como `gst`, `gco` y `gl`. Mientras escribes, zsh te sugiere en gris un comando del historial, y la flecha → lo acepta.
+También están los alias de git de Oh My Zsh, como `gst`, `gco` y `gl`. Mientras escribes, zsh te sugiere en gris un comando del historial, y la flecha → lo acepta. Con Ctrl+R buscas en el historial escribiendo cualquier parte del comando, y Ctrl+T pega la ruta de un archivo de la carpeta; los dos usan fzf.
 
 ## Instalación
 
@@ -163,13 +168,17 @@ Tus alias privados, las rutas de tus proyectos y tus claves van en `~/.zshrc.loc
 
 El texto de cada barra de panel va al centro. Para moverlo, cambia `center` por `left` o `right` en la línea `window_title_bar_align` de `kitty/kitty.conf`. Si no quieres las barras, pon `0` en `window_title_bar_min_windows`.
 
+Las esquinas redondeadas salen de `window_border_radius`, también en `kitty/kitty.conf`: con `0` quedan rectas, y kitty las trae desde la versión 0.49. El borde que se ve con un solo panel sale de `draw_window_borders_for_single_window`.
+
 `p10k configure` cambia el estilo del prompt, pero borra `~/.p10k.zsh` y escribe uno nuevo en su lugar, de modo que el archivo deja de ser un enlace al repo. Para guardar el nuevo prompt en el repo, corre esto desde su carpeta:
 
 ```sh
 mv ~/.p10k.zsh zsh/.p10k.zsh && ./instalar.sh zsh
 ```
 
-El banner de la portada de Neovim es la lista `LINES` de `nvim/scripts/logo.sh`. El script pinta de rojo las columnas 26 a 33, donde va la Z, y el resto en otro color. Si cambias el texto, ajusta `Z_START` y `Z_END` a la parte que quieras resaltar. El tema del editor se elige en `nvim/lua/plugins/productivity.lua`.
+La portada de Neovim muestra el banner de `nvim/scripts/logo.sh`, que dice NEOVIM con la V en rojo. Para poner tu nombre, copia ese archivo como `nvim/scripts/logo.local.sh` y cambia la lista `LINES`: la portada usa `logo.local.sh` si existe, y git lo ignora, así que tu banner se queda en tu máquina. Las letras son del tipo ANSI Shadow, que traen los generadores de texto ASCII. El script pinta de rojo las columnas 27 a 35, donde va la V; si cambias el texto, ajusta `ACCENT_START` y `ACCENT_END` a la parte que quieras resaltar. El tema del editor se elige en `nvim/lua/plugins/productivity.lua`.
+
+Neovim no trae ningún asistente de IA. Si quieres uno, abre `:LazyExtras` y actívalo con `x`: LazyVim ofrece, entre otros, Copilot, Codeium, Supermaven, Tabnine, Avante y Claude Code. Tu elección queda anotada en `nvim/lazyvim.json`.
 
 El logo de fastfetch está en `fastfetch/config.jsonc`, en `"logo": {"source": "Arch"}`, y `fastfetch --list-logos` muestra los que trae.
 
@@ -212,4 +221,4 @@ El repo usa la licencia MIT, que está en `LICENSE`: puedes usarlo, copiarlo y m
 
 ## Versiones probadas
 
-macOS 27.2.1 en una Mac con Apple Silicon, kitty 0.51.1, zsh 5.9, Neovim 0.12.7, yazi 26.9.1 y fastfetch 2.72.0. El instalador funciona con el bash 3.2 que trae macOS y con el 5.3 de Homebrew.
+macOS 27.2.1 en una Mac con Apple Silicon, kitty 0.51.1, zsh 5.9, Neovim 0.13.0, yazi 26.9.1 y fastfetch 2.72.0. El instalador funciona con el bash 3.2 que trae macOS y con el 5.3 de Homebrew.
