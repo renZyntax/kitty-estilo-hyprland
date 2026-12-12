@@ -49,7 +49,7 @@ Con dos o más paneles a la vista, cada uno lleva arriba una barra con el progra
 
 El programa sale del proceso que está en primer plano, así que la barra reconoce `claude`, `nvim` o cualquier otro programa sin que configures nada. El título es el nombre que le pongas al panel con Cmd+I o, si no tiene uno, el que ponga el programa. A una sesión de Claude Code puedes darle nombre al abrirla, con `claude -n Carrito`, o después, con `/rename Carrito`. Mientras el shell espera una orden, la barra muestra solo el shell y la carpeta, como `zsh · tienda`.
 
-Con dos o más workspaces aparece la barra de pestañas, donde cada una muestra su número y la carpeta de su panel activo, o el nombre que le pongas con Cmd+Shift+I. Las barras de los paneles las arma `kitty/window_title_bar.py`, y las pestañas, `kitty/tab_bar.py`. kitty incorporó las barras por panel en su versión 0.46; si tienes una anterior, actualízala con `brew upgrade --cask kitty`.
+Con dos o más workspaces aparece la barra de pestañas, donde cada una se llama `WorkSpace` y su número, el de Cmd+1 a Cmd+9. Si le pones nombre a una con Cmd+Shift+I, se suma al lado, como en los paneles: `WorkSpace 2 · backend`. Las barras de los paneles las arma `kitty/window_title_bar.py`, y las pestañas, `kitty/tab_bar.py`. kitty incorporó las barras por panel en su versión 0.46; si tienes una anterior, actualízala con `brew upgrade --cask kitty`.
 
 ## Atajos
 
@@ -75,7 +75,7 @@ Están en `kitty/kitty.conf`, cada uno con su comentario. Desde la versión 0.47
 | Cmd+Shift+] y Cmd+Shift+[ | Pasa a la workspace siguiente o a la anterior |
 | Cmd+Shift+Enter | Lleva el panel activo a una workspace nueva |
 | Ctrl+Cmd+1 a Ctrl+Cmd+9 | Manda el panel activo a la workspace de ese número, si ya existe |
-| Cmd+Shift+I | Le pone nombre a la workspace activa |
+| Cmd+Shift+I | Le pone nombre a la workspace activa, al lado de su número; si lo dejas vacío, se lo quita |
 
 ### Neovim
 
