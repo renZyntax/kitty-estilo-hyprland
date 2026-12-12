@@ -31,4 +31,4 @@ brew "fzf"              # también busca en el historial de zsh (Ctrl+R)
 # yazi y sus vistas previas
 brew "yazi"
 brew "glow"
-brew "zoxide"           # salta a carpetas ya visitadas: j en zsh y z en yazi
+brew "zoxide"

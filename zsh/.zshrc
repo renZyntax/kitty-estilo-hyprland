@@ -129,19 +129,12 @@ nvm() {
 # PATH sin carpetas repetidas: si una ya estaba, queda donde apareció primero.
 typeset -U path
 
-# --- Búsqueda en el historial y saltos entre carpetas ---
+# --- Búsqueda en el historial ---
 
 # fzf: Ctrl+R busca en el historial mientras escribes y Ctrl+T pega la ruta de un
 # archivo de la carpeta.
 if (( $+commands[fzf] )); then
   source <(fzf --zsh)
-fi
-
-# zoxide recuerda las carpetas que visitas: `j tienda` salta a la que más usas con
-# ese nombre y `ji` te deja elegirla en una lista. Va con j porque z ya es zellij.
-# De esa misma lista sale la tecla z de yazi.
-if (( $+commands[zoxide] )); then
-  eval "$(zoxide init zsh --cmd j)"
 fi
 
 # --- Prompt y plugins ---

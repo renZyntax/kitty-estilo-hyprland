@@ -117,7 +117,6 @@ Para copiar la ruta del archivo, yazi ya trae `c` y luego `c`.
 | `py`, `c`, `e`, `o` | Corren python3, clear, exit y open |
 | `ls` | Lista con íconos; `lp`, `lt` y `ld` muestran solo los .py, los .txt o las carpetas |
 | `uz archivo.zip destino/` | Descomprime con la herramienta de macOS (ditto) |
-| `j carpeta` | Salta a una carpeta que ya visitaste (zoxide); `ji` te deja elegirla de una lista |
 | `pipes` | Muestra la animación de tuberías de pipes.sh |
 | `cpp archivo.cpp`, `x archivo.c` | Compilan con g++ o gcc, corren el programa y borran el ejecutable |
 | `run` | Compila juntos todos los .cpp de la carpeta, corre el programa y lo borra |
