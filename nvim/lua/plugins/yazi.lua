@@ -2,6 +2,10 @@ return {
   {
     "mikavilpas/yazi.nvim",
     event = "VeryLazy",
+    -- Las carpetas las abre yazi (open_for_directories), así que netrw no se carga
+    init = function()
+      vim.g.loaded_netrwPlugin = 1
+    end,
     keys = {
       { "<leader>fy", "<cmd>Yazi<cr>", desc = "Yazi (current file)" },
       { "<leader>fY", "<cmd>Yazi cwd<cr>", desc = "Yazi (cwd)" },

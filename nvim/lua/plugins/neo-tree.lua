@@ -6,6 +6,9 @@ return {
       { "<leader>E", "<cmd>Neotree focus<cr>", desc = "File Explorer focus" },
       { "<leader>ge", "<cmd>Neotree git_status toggle<cr>", desc = "Git Explorer" },
     },
+    -- LazyVim abre Neo-tree por su cuenta cuando nvim recibe una carpeta (`nvim .`).
+    -- Aquí las carpetas las abre yazi, así que ese arranque automático queda vacío.
+    init = function() end,
     opts = {
       close_if_last_window = true,
       popup_border_style = "rounded",
@@ -71,6 +74,8 @@ return {
       },
 
       filesystem = {
+        -- Al abrir una carpeta, Neo-tree no ocupa su lugar: lo hace yazi
+        hijack_netrw_behavior = "disabled",
         filtered_items = {
           visible = false,
           hide_dotfiles = false, -- muestra archivos ocultos (.env, .gitignore)
