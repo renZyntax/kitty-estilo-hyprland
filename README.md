@@ -1,5 +1,7 @@
 # kitty-estilo-hyprland
 
+![kitty con cuatro paneles: Neovim en el activo, con el borde cian, y yazi, pytest y py app.py en los otros tres](docs/captura.png)
+
 Con esta configuración, la terminal de mi Mac se maneja como mi Hyprland en Fedora. En kitty, Cmd hace de tecla Super y Cmd+Enter abre un panel nuevo que se acomoda solo, como en el layout dwindle. El panel activo lleva un borde cian y las pestañas hacen de workspaces. Alrededor van zsh, Neovim con LazyVim, yazi, fastfetch, bat y nano, ya configurados.
 
 Lo armé de a pocos, con tutoriales y muchas pruebas, y lo comparto para que no tengas que repetir ese camino. Todo pasa dentro de kitty, así que el repo no instala un gestor de ventanas ni cambia los ajustes de macOS.
