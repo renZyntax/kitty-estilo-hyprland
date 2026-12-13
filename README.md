@@ -1,5 +1,7 @@
 # kitty-estilo-hyprland
 
+[![CI](https://github.com/renZyntax/kitty-estilo-hyprland/actions/workflows/ci.yml/badge.svg)](https://github.com/renZyntax/kitty-estilo-hyprland/actions/workflows/ci.yml)
+
 ![kitty abre cinco paneles uno tras otro, con yazi, Neovim, py app.py, pytest y ls, y luego los pasa por sus cinco layouts](docs/demo.gif)
 
 En el GIF, Cmd+Enter abre cada panel, Cmd+flechas pasa de un panel a otro y Cmd+L recorre los cinco layouts.
