@@ -23,6 +23,7 @@ Lo armé de a pocos, con tutoriales y muchas pruebas, y lo comparto para que no 
 | `nano/` | Números de línea, ajuste de líneas largas, sangría automática y tabulación de 4 espacios. |
 | `Brewfile` | Los programas que instala Homebrew: kitty, Neovim, yazi, fastfetch, bat, nano, eza, Powerlevel10k, los dos plugins de zsh, ripgrep, fd, fzf, lazygit, glow, Node, tree-sitter y pipes.sh. Oh My Zsh se instala aparte. |
 | `instalar.sh` | El instalador, que enlaza cada archivo donde lo busca su programa. |
+| `tests/` | Las pruebas del kitten `dwindle_split.py`, que corren con pytest. |
 
 ## El kitten dwindle
 
@@ -48,6 +49,8 @@ El kitten `dwindle_split.py` mide el panel activo en píxeles y decide como Hypr
 ```
 
 Cada pestaña admite hasta 5 paneles, porque con más ya no se lee ninguno: con 5 abiertos, Cmd+Enter no hace nada. El patrón se ve en el layout splits, que es el que kitty usa al abrir; los otros layouts de Cmd+L acomodan los paneles a su manera.
+
+Las pruebas de `tests/test_dwindle_split.py` comprueban las dos decisiones del kitten: hacia dónde abre el panel nuevo y cuándo deja de abrir más. Para correrlas, instala pytest con `brew install pytest` y escribe `pytest` en la carpeta del repo. GitHub también las corre cada vez que se sube un cambio.
 
 ## El nombre de cada panel
 

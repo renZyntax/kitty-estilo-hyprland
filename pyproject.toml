@@ -2,3 +2,8 @@
 [tool.pytest.ini_options]
 pythonpath = ["kitty"]
 testpaths = ["tests"]
+
+# Lo mismo para pyright, el revisor de Python de Neovim: sin esto, marca como error el
+# import del kitten en las pruebas, aunque pytest las corra bien.
+[tool.pyright]
+extraPaths = ["kitty"]
