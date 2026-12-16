@@ -72,7 +72,7 @@ Están en `kitty/kitty.conf`, cada uno con su comentario. Desde la versión 0.47
 | --- | --- |
 | Cmd+Enter o Cmd+D | Abre un panel nuevo al estilo dwindle |
 | Cmd+Shift+D | Abre un panel nuevo, siempre a la derecha |
-| Cmd+W | Cierra el panel activo |
+| Cmd+W | Cierra el panel activo. Si corre un programa, como Claude Code o nvim, antes pregunta: Y o Enter lo cierran, y N o Esc lo dejan abierto |
 | Cmd+flechas | Pasa al panel de al lado |
 | Cmd+Shift+flechas | Cambia el tamaño del panel de a un paso |
 | Cmd+R | Entra al modo de cambio de tamaño: ajustas con las flechas y sales con Enter o Esc |
