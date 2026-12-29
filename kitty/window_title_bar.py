@@ -3,7 +3,8 @@
 kitty llama a draw_window_title(data) cada vez que dibuja la barra de un panel: es
 el {custom} de window_title_template en kitty.conf. La redibuja cuando cambia el
 foco, el título de algún panel de la pestaña o la carpeta que informa la
-integración con el shell.
+integración con el shell. Con el shell en primer plano, recheck_later pide una vez
+más, por si el programa recién arranca.
 
 - programa: el que corre en primer plano (claude, agy, nvim…), sin alias ni
   envoltorios. Mientras el shell espera órdenes, el shell.
@@ -16,21 +17,37 @@ integración con el shell.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from kitty.fast_data_types import get_boss
+from kitty.fast_data_types import add_timer, get_boss
 
 if TYPE_CHECKING:
     from kitty.window_title_bar import WindowTitleData
 
 SEPARATOR = " · "
 SHELLS = frozenset({"bash", "dash", "fish", "ksh", "nu", "sh", "tcsh", "zsh"})
+# Una variable delante de una orden, como FOO=1 en «FOO=1 make».
+ASSIGNMENT = re.compile(r"[A-Za-z_]\w*=")
+# Segundos que recheck_later espera para que arranque el programa.
+RECHECK_DELAY = 0.2
+
+# El título con que recheck_later revisó cada panel por última vez.
+_rechecked_titles: dict[int, str] = {}
 
 
 def get_program_name(command: str) -> str:
     """Devuelve el nombre del programa de una orden: «-zsh» y «/bin/zsh» dan «zsh»."""
     return Path(command).name.lstrip("-")
+
+
+def get_ordered_program(title: str) -> str:
+    """Devuelve el programa de una orden, sin las variables que lleve delante."""
+    for word in title.split():
+        if not ASSIGNMENT.match(word):
+            return get_program_name(word)
+    return ""
 
 
 def strip_version(name: str) -> str:
@@ -75,7 +92,9 @@ def build_title(
         # Recién lanzada una orden, kitty todavía puede ver al shell en primer plano
         # unos milisegundos; el título dice cuál es el programa.
         if program in SHELLS and first_program:
-            program = first_program
+            program = (
+                first_program if is_label else get_ordered_program(title) or program
+            )
         if first_program == program:
             # Sin repetir el programa: «nvim cv.tex» queda «cv.tex».
             detail = rest
@@ -95,6 +114,28 @@ def build_title(
     return SEPARATOR.join(part for part in (program, folder, detail) if part)
 
 
+def recheck_later(window_id: int, title: str) -> None:
+    """Vuelve a dibujar las barras en un momento, una sola vez por cada título.
+
+    Al lanzar una orden, el título suele cambiar antes de que exista el programa, y
+    kitty no redibuja la barra cuando este arranca: sin esta segunda revisión, se
+    quedaría en «zsh · carpeta» mientras el programa corre.
+    """
+    if _rechecked_titles.get(window_id) == title:
+        return
+    _rechecked_titles[window_id] = title
+
+    def redraw(timer_id: int | None) -> None:
+        window = get_boss().window_id_map.get(window_id)
+        tab = window.tabref() if window is not None else None
+        if tab is None:
+            _rechecked_titles.pop(window_id, None)
+        else:
+            tab.update_window_title_bars()
+
+    add_timer(redraw, RECHECK_DELAY, False)
+
+
 def draw_window_title(data: WindowTitleData) -> str:
     """Devuelve el texto de la barra del panel data.window_id."""
     # Si una versión nueva de kitty cambia algo de lo que se usa aquí, la barra
@@ -104,6 +145,8 @@ def draw_window_title(data: WindowTitleData) -> str:
         if window is None:
             return data.title
         program = get_program_name(window.get_exe_of_child(oldest=True))
+        if program in SHELLS:
+            recheck_later(data.window_id, data.title)
         return build_title(
             program,
             get_folder_name(window.get_cwd_of_child(oldest=True)),
