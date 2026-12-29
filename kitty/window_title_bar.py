@@ -30,8 +30,9 @@ SEPARATOR = " · "
 SHELLS = frozenset({"bash", "dash", "fish", "ksh", "nu", "sh", "tcsh", "zsh"})
 # Una variable delante de una orden, como FOO=1 en «FOO=1 make».
 ASSIGNMENT = re.compile(r"[A-Za-z_]\w*=")
-# Segundos que recheck_later espera para que arranque el programa.
-RECHECK_DELAY = 0.2
+# Segundos entre una revisión de recheck_later y la siguiente: la primera espera a que
+# arranque el programa y las otras, a que termine lo que corre antes (un compilador).
+RECHECK_DELAYS = (0.2, 0.8, 4.0)
 
 # El título con que recheck_later revisó cada panel por última vez.
 _rechecked_titles: dict[int, str] = {}
@@ -115,25 +116,32 @@ def build_title(
 
 
 def recheck_later(window_id: int, title: str) -> None:
-    """Vuelve a dibujar las barras en un momento, una sola vez por cada título.
+    """Vuelve a dibujar las barras unas pocas veces por cada título nuevo.
 
     Al lanzar una orden, el título suele cambiar antes de que exista el programa, y
-    kitty no redibuja la barra cuando este arranca: sin esta segunda revisión, se
-    quedaría en «zsh · carpeta» mientras el programa corre.
+    kitty no redibuja la barra cuando este arranca: sin estas revisiones, se quedaría
+    en «zsh · carpeta» mientras el programa corre, o en el compilador con `cpp`.
     """
     if _rechecked_titles.get(window_id) == title:
         return
     _rechecked_titles[window_id] = title
+    delays = iter(RECHECK_DELAYS)
 
     def redraw(timer_id: int | None) -> None:
         window = get_boss().window_id_map.get(window_id)
         tab = window.tabref() if window is not None else None
         if tab is None:
             _rechecked_titles.pop(window_id, None)
-        else:
+        elif _rechecked_titles.get(window_id) == title:
             tab.update_window_title_bars()
+            wait_next()
 
-    add_timer(redraw, RECHECK_DELAY, False)
+    def wait_next() -> None:
+        delay = next(delays, None)
+        if delay is not None:
+            add_timer(redraw, delay, False)
+
+    wait_next()
 
 
 def draw_window_title(data: WindowTitleData) -> str:

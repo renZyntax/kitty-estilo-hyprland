@@ -120,13 +120,34 @@ def test_title_bar_finds_a_program_that_starts_late(kitty: FakeKitty) -> None:
     assert kitty.title_bar == "python3 · tienda · app.py"
 
 
-def test_waiting_shell_is_rechecked_only_once(kitty: FakeKitty) -> None:
-    """Con el shell esperando, la segunda revisión no se repite sin fin."""
+def test_title_bar_follows_the_compiled_program(kitty: FakeKitty) -> None:
+    """Con `cpp juego.cpp`, la barra pasa del compilador al programa."""
+    kitty.title = "cpp juego.cpp"
     kitty.draw()
-    assert len(kitty.timers) == 1
+    kitty.program = "clang"
     kitty.run_timers()
+    kitty.program = "juego"
+    kitty.run_timers()
+    assert kitty.title_bar == "juego · tienda · cpp juego.cpp"
+
+
+def test_waiting_shell_is_not_rechecked_forever(kitty: FakeKitty) -> None:
+    """Con el shell esperando, las revisiones se acaban y no se acumulan."""
     kitty.draw()
+    for _ in window_title_bar.RECHECK_DELAYS:
+        kitty.draw()
+        assert len(kitty.timers) == 1
+        kitty.run_timers()
     assert kitty.timers == []
+
+
+def test_a_new_title_replaces_the_old_rechecks(kitty: FakeKitty) -> None:
+    """Al cambiar el título, solo siguen las revisiones del nuevo."""
+    kitty.draw()
+    kitty.title = "yo@mac: ~/tienda"
+    kitty.draw()
+    kitty.run_timers()
+    assert len(kitty.timers) == 1
 
 
 def test_recheck_of_a_closed_panel(kitty: FakeKitty) -> None:
