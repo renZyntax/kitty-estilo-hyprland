@@ -56,47 +56,67 @@ alias ld='ls -lha -d */'
 
 # tc nombre: crea nombre.cpp y nombre.h
 tc() {
+  if [[ -z $1 ]]; then
+    print -u2 "Uso: tc nombre"
+    return 1
+  fi
   touch "$1.cpp" "$1.h"
 }
 
-# cpp archivo.cpp: compila con g++, lo corre y borra el ejecutable. El ejecutable
-# lleva el nombre del archivo sin su extensión; si el archivo no tiene una, se
-# llamarían igual y el compilador escribiría encima del código.
+# _build_and_run compilador nombre archivo...: compila, corre el programa en la
+# carpeta actual y devuelve su código de salida. El ejecutable va en una carpeta
+# temporal, para no pisar un archivo tuyo que se llame igual, y se borra siempre,
+# también si cortas el programa con Ctrl+C.
+_build_and_run() {
+  local compiler="$1" name="$2" dir
+  shift 2
+  dir="$(mktemp -d "${TMPDIR:-/tmp}/programa.XXXXXX")" || return 1
+  {
+    "$compiler" -o "$dir/$name" "$@" && "$dir/$name"
+  } always {
+    rm -f "$dir/$name"
+    rmdir "$dir"
+  }
+}
+
+# cpp archivo.cpp: compila con g++, corre el programa y borra el ejecutable
 cpp() {
-  local exe="${1:r}"
-  if [[ -z $1 || $exe == "$1" ]]; then
+  if [[ -z $1 || ${1:r} == "$1" ]]; then
     print -u2 "Uso: cpp archivo.cpp"
     return 1
   fi
-  if g++ -o "$exe" "$1"; then
-    "${exe:a}"
-    rm "$exe"
-  fi
+  _build_and_run g++ "${1:t:r}" "$1"
 }
 
 # x archivo.c: lo mismo, pero con gcc
 x() {
-  local exe="${1:r}"
-  if [[ -z $1 || $exe == "$1" ]]; then
+  if [[ -z $1 || ${1:r} == "$1" ]]; then
     print -u2 "Uso: x archivo.c"
     return 1
   fi
-  if gcc -o "$exe" "$1"; then
-    "${exe:a}"
-    rm "$exe"
-  fi
+  _build_and_run gcc "${1:t:r}" "$1"
 }
 
 # run: compila juntos todos los .cpp de la carpeta (proyectos con clases), corre y borra
 run() {
-  if g++ *.cpp -o app_ejecutable; then
-    ./app_ejecutable
-    rm app_ejecutable
-  fi
+  _build_and_run g++ app_ejecutable *.cpp
 }
 
-# mvclass: ordena un proyecto de C++, con los .h en Encabezado/ y los .cpp en Origen/
-alias mvclass='mv *.h Encabezado/ && mv *.cpp Origen/'
+# mvclass: ordena un proyecto de C++, con los .h en Encabezado/ y los .cpp en Origen/.
+# Crea la carpeta que falte y pregunta antes de reemplazar un archivo.
+function mvclass {
+  local -a headers=(*.h(N)) sources=(*.cpp(N))
+  if (( ! $#headers && ! $#sources )); then
+    print -u2 "mvclass: en esta carpeta no hay archivos .h ni .cpp"
+    return 1
+  fi
+  if (( $#headers )); then
+    mkdir -p Encabezado && mv -i -- $headers Encabezado/ || return
+  fi
+  if (( $#sources )); then
+    mkdir -p Origen && mv -i -- $sources Origen/
+  fi
+}
 
 # --- Node con nvm, cargado a demanda ---
 
