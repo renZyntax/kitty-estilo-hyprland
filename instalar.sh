@@ -95,6 +95,20 @@ back_up() {
   report "respaldo" "$(pretty_path "$backup")"
 }
 
+# Crea la carpeta $1. Si en su lugar, o en el de una carpeta que la contiene, hay un
+# archivo o un enlace roto, mkdir no puede crearla: lo respalda antes.
+make_dir() {
+  local path="$1"
+  until [[ -d "$path" ]]; do
+    if [[ -e "$path" || -L "$path" ]]; then
+      back_up "$path"
+      break
+    fi
+    path="$(dirname "$path")"
+  done
+  mkdir -p "$1"
+}
+
 # Enlaza $1 (ruta dentro del repo) en $2. Si en $2 ya hay otra cosa, la respalda
 # antes; si $2 ya lleva al mismo archivo del repo, no hace nada.
 link_item() {
@@ -107,7 +121,7 @@ link_item() {
     report "ya enlazado" "$(pretty_path "$dest")"
     return 0
   fi
-  mkdir -p "$(dirname "$dest")"
+  make_dir "$(dirname "$dest")"
   if [[ -e "$dest" || -L "$dest" ]]; then
     back_up "$dest"
   fi
