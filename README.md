@@ -23,7 +23,7 @@ Lo armé de a pocos, con tutoriales y muchas pruebas, y lo comparto para que no 
 | `nano/` | Números de línea, ajuste de líneas largas, sangría automática y tabulación de 4 espacios. |
 | `Brewfile` | Los programas que instala Homebrew: kitty, Neovim, yazi, fastfetch, bat, nano, eza, Powerlevel10k, los dos plugins de zsh, ripgrep, fd, fzf, lazygit, glow, Node, tree-sitter y pipes.sh. Oh My Zsh se instala aparte. |
 | `instalar.sh` | El instalador, que enlaza cada archivo donde lo busca su programa. |
-| `tests/` | Las pruebas del kitten `dwindle_split.py`, que corren con pytest. |
+| `tests/` | Las pruebas del kitten `dwindle_split.py`, de las barras de los paneles, de las funciones de C y C++ de zsh y del instalador, que corren con pytest. |
 
 ## El kitten dwindle
 
@@ -131,7 +131,7 @@ Para copiar la ruta del archivo, yazi ya trae `c` y luego `c`.
 | `cpp archivo.cpp`, `x archivo.c` | Compilan con g++ o gcc, corren el programa y borran el ejecutable |
 | `run` | Compila juntos todos los .cpp de la carpeta, corre el programa y lo borra |
 | `tc nombre` | Crea nombre.cpp y nombre.h |
-| `mvclass` | Mueve los .h a Encabezado/ y los .cpp a Origen/ |
+| `mvclass` | Mueve los .h a Encabezado/ y los .cpp a Origen/; crea la carpeta que falte y pregunta antes de reemplazar un archivo |
 
 También están los alias de git de Oh My Zsh, como `gst`, `gco` y `gl`. Mientras escribes, zsh te sugiere en gris un comando del historial, y la flecha → lo acepta. Con Ctrl+R buscas en el historial escribiendo cualquier parte del comando, y Ctrl+T pega la ruta de un archivo de la carpeta; los dos usan fzf.
 

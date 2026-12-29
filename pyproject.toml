@@ -1,9 +1,9 @@
-# Configuración de pytest: las pruebas de tests/ importan el kitten desde kitty/.
+# Configuración de pytest: las pruebas de tests/ importan los .py de kitty/.
 [tool.pytest.ini_options]
 pythonpath = ["kitty"]
 testpaths = ["tests"]
 
 # Lo mismo para pyright, el revisor de Python de Neovim: sin esto, marca como error el
-# import del kitten en las pruebas, aunque pytest las corra bien.
+# import de esos .py en las pruebas, aunque pytest las corra bien.
 [tool.pyright]
 extraPaths = ["kitty"]
